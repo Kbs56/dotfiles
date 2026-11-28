@@ -33,8 +33,15 @@ return {
 		lazy = false,
 		priority = 1000,
 		config = function()
+			-- Use the terminal's default background so Rex can draw its pane glass.
+			local in_rex = (vim.env.REX_BLOCK or "") ~= ""
+			local sidebar_bg = in_rex and "NONE" or rex.sidebar
+
 			require("catppuccin").setup({
 				flavour = "mocha",
+				transparent_background = in_rex,
+				-- Keep Rex and other terminals from overwriting each other's compiled highlights.
+				compile_path = in_rex and (vim.fn.stdpath("cache") .. "/catppuccin-rex") or nil,
 				color_overrides = {
 					mocha = {
 						base = rex.background,
@@ -96,10 +103,10 @@ return {
 						MiniStatuslineDevinfo = { fg = rex.text_secondary, bg = rex.raised },
 						MiniStatuslineFileinfo = { fg = rex.text_secondary, bg = rex.raised },
 						MiniStatuslineInactive = { fg = rex.text_muted, bg = rex.canvas },
-						NeoTreeNormal = { fg = rex.text, bg = rex.sidebar },
-						NeoTreeNormalNC = { fg = rex.text, bg = rex.sidebar },
+						NeoTreeNormal = { fg = rex.text, bg = sidebar_bg },
+						NeoTreeNormalNC = { fg = rex.text, bg = sidebar_bg },
 						NeoTreeCursorLine = { bg = rex.accent_container },
-						NeoTreeWinSeparator = { fg = rex.border, bg = rex.sidebar },
+						NeoTreeWinSeparator = { fg = rex.border, bg = sidebar_bg },
 					}
 				end,
 			})

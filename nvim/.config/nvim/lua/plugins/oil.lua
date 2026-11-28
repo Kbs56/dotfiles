@@ -1,3 +1,5 @@
+local in_rex = (vim.env.REX_BLOCK or "") ~= ""
+
 return {
 	"stevearc/oil.nvim",
 	---@module 'oil'
@@ -6,6 +8,11 @@ return {
 		view_options = {
 			show_hidden = true,
 		},
+		float = in_rex and {
+			win_options = {
+				winhighlight = "NormalFloat:Normal,FloatBorder:WinSeparator,FloatTitle:Title",
+			},
+		} or nil,
 	},
 	-- Optional dependencies
 	dependencies = { { "echasnovski/mini.icons", opts = {} } },

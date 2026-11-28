@@ -62,22 +62,12 @@ vim.keymap.set("n", "<leader>odd", ":!rm '%:p'<cr>:bd<cr><cr>")
 local obsidian_notes =
 	"/Users/kennysheldon/Library/Mobile Documents/iCloud~md~obsidian/Documents/Kennys Vault/Kennys Notes"
 
-vim.keymap.set(
-	"n",
-	"<leader>os",
-	function()
-		require("fff").find_files_in_dir(obsidian_notes)
-	end,
-	{ desc = "Search Obsidian notes" }
-)
-vim.keymap.set(
-	"n",
-	"<leader>oz",
-	function()
-		require("fff").live_grep({ cwd = obsidian_notes })
-	end,
-	{ desc = "Grep Obsidian notes" }
-)
+vim.keymap.set("n", "<leader>os", function()
+	require("fff").find_files_in_dir(obsidian_notes)
+end, { desc = "Search Obsidian notes" })
+vim.keymap.set("n", "<leader>oz", function()
+	require("fff").live_grep({ cwd = obsidian_notes })
+end, { desc = "Grep Obsidian notes" })
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.highlight.on_yank()`
