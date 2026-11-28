@@ -1,0 +1,10 @@
+# Spaceman configuration.
+version = 1
+
+[settings]
+pause_on_builtin_display = true
+mouse_follows_focus = "window"
+
+[settings.gaps]
+inner = 10
+outer = 10
