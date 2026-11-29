@@ -8,11 +8,13 @@
         "command": [
           "/Users/kennysheldon/.paper/bin/paper",
           "mcp"
-        ]
+        ],
+        "disabled": true
       },
       "superlogical": {
         "type": "remote",
-        "url": "https://www.superlogical.com/rex/community-mcp"
+        "url": "https://www.superlogical.com/rex/community-mcp",
+        "disabled": true
       }
     }
   }
