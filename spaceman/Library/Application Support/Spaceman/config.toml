@@ -8,3 +8,6 @@ mouse_follows_focus = "window"
 [settings.gaps]
 inner = 10
 outer = 10
+
+[labs]
+activity = true
